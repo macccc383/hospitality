@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Việc làm Nhà hàng Khách sạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #f15a24;
+      --accent: #0f766e;
+      --ink: #1c1c1c;
+      --muted: #5f5a55;
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --line: #e5ddd6;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(18, 12, 7, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Archivo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Sora", "Archivo", system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto 72px;
+      padding: 0 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 8px;
+      font-size: 13px;
+      color: #7a736c;
+      letter-spacing: 0.01em;
+    }
+
+    .top-bar__links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .pill {
+      background: #f4ebe3;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 600;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .highlight-hot {
+      display: inline-block;
+      padding: 0 4px;
+      background-image: linear-gradient(#fff200, #fff200);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      background-position: left center;
+      animation: fillHighlight 2.4s ease-in-out infinite;
+      color: #000;
+      font-weight: 800;
+    }
+
+    @keyframes fillHighlight {
+      0%   { background-size: 0% 100%; }
+      50%  { background-size: 100% 100%; }
+      100% { background-size: 100% 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .highlight-hot {
+        animation: none;
+      }
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 22px rgba(18, 12, 4, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid #f2e8df;
+      background: #fffdf9;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      color: #3e3731;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: #f5eee8;
+      color: var(--brand);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      font-family: "Sora", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: white;
+      box-shadow: 0 10px 22px rgba(241, 90, 36, 0.22);
+    }
+
+    .btn-outline {
+      background: #f3eee8;
+      color: #0c554f;
+      border: 1px solid #e6dfd8;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(18, 12, 4, 0.1);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f6f1 100%);
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .hero__content {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f4ebe3;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #c24b13;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 3.6vw, 42px);
+      margin: 14px 0 12px;
+      color: #17130f;
+      line-height: 1.12;
+    }
+
+    .hero .lead {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+    }
+
+    .stat__number {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+      color: #17130f;
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero__panel {
+      position: relative;
+    }
+
+    .card-spotlight {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      color: #1f1a16;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(18, 12, 4, 0.08);
+    }
+
+    .spotlight__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #eef6f4;
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .spotlight__title {
+      font-size: 18px;
+      margin: 8px 0 6px;
+    }
+
+    .spotlight__meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .benefits {
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .benefits span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5f1ec;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #3c342f;
+    }
+
+    .salary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .hero__search {
+      margin-top: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .search-card {
+      margin-top: 16px;
+      background: var(--surface);
+      padding: 16px 16px 12px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      position: relative;
+    }
+
+    .search-tabs {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #faf7f3;
+    }
+
+    .search-tabs button {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      font-weight: 700;
+      color: #685f57;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      font-family: "Sora", sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .search-tabs .active {
+      background: #f15a24;
+      color: white;
+      box-shadow: 0 6px 14px rgba(241, 90, 36, 0.18);
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: 1.1fr 0.8fr 0.8fr 0.55fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fbf9f6;
+      padding: 12px 12px 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      color: #2e2722;
+    }
+
+    .input:focus {
+      border-color: rgba(241, 90, 36, 0.6);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(241, 90, 36, 0.12);
+    }
+
+    .btn-search {
+      height: 100%;
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .section {
+      margin-top: 32px;
+    }
+
+    .section__header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section__header p {
+      max-width: 520px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .category {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(17, 10, 6, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease;
+    }
+
+    .category:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(17, 10, 6, 0.08);
+      border-color: rgba(241, 90, 36, 0.22);
+    }
+
+    .category__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #f5eee8;
+      border: 1px solid #ebdfd5;
+      padding: 6px;
+    }
+
+    .category__icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .category strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(18, 12, 4, 0.06);
+      display: grid;
+      gap: 9px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 10px;
+      color: #665c55;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1c1814;
+    }
+
+    .job-company {
+      font-weight: 600;
+      color: #3b342f;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+      color: #0d685f;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .chip--accent {
+      background: rgba(241, 90, 36, 0.12);
+      color: #c84814;
+    }
+
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      color: #1f1a16;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(18, 12, 4, 0.06);
+    }
+
+    .trust-card h3 {
+      color: #17130f;
+      margin-bottom: 6px;
+    }
+
+    .trust-card p {
+      color: var(--muted);
+    }
+
+    .cta {
+      margin-top: 30px;
+      background: var(--surface);
+      color: #1c1814;
+      border-radius: 14px;
+      padding: 20px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #eadfd5;
+      box-shadow: 0 10px 24px rgba(241, 90, 36, 0.14);
+    }
+
+    .cta small {
+      color: #8a7f77;
+      letter-spacing: 0.02em;
+    }
+
+    footer {
+      margin: 32px 0;
+      color: #7b716a;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .hero__content {
+        grid-template-columns: 1fr;
+      }
+      .main-nav {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+      }
+      .search-form {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .cta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 0 14px 36px;
+      }
+      .hero {
+        padding: 22px 16px;
+      }
+      .main-nav {
+        position: static;
+      }
+      .nav-links {
+        gap: 10px;
+      }
+      .top-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .search-card {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar">
+      <div class="top-bar__links">
+        <span class="pill">Ưu tiên hospitality</span>
+        <span>Hỗ trợ nhân sự 24/7 - việc tại chỗ và từ xa</span>
+      </div>
+      <div class="top-bar__links">
+        <a href="#">Trung tâm hỗ trợ</a>
+        <a href="#">Mẹo nghề nghiệp</a>
+        <a href="#">Hợp tác cùng chúng tôi</a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="brand">
+        <img src="Untitled.jpg" alt="Logo hospitality">
+      </div>
+      <div class="nav-links">
+        <a href="#">Việc làm</a>
+        <a href="#">Nhà tuyển dụng</a>
+        <a href="#">Đào tạo</a>
+        <a href="#">Câu chuyện</a>
+        <a href="#">Sinh viên</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-outline">Đăng nhập</button>
+        <button class="btn btn-primary">Đăng tin</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero__content">
+        <div>
+          <div class="eyebrow">Khách sạn / Nhà hàng / Bar / Địa điểm</div>
+          <h1>Công việc <span class="highlight-hot">hospitality</span> tôn trọng tay nghề của bạn.</h1>
+          <p class="lead">Tìm các cơ hội được tuyển chọn nhanh trong khách sạn, nhà hàng, resort, quán cà phê, nightlife và sự kiện. Nhà tuyển dụng đã xác thực, phúc lợi rõ ràng, hỗ trợ từ con người.</p>
+          <div class="hero__actions">
+            <button class="btn btn-primary">Xem việc làm</button>
+            <button class="btn btn-outline">Trao đổi với đội nhân sự</button>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__number">220</span>
+              <small>Việc mới trong tuần</small>
+            </div>
+            <div class="stat">
+              <span class="stat__number">1.8k</span>
+              <small>Nhà tuyển dụng đang hoạt động</small>
+            </div>
+            <div class="stat">
+              <span class="stat__number">48h</span>
+              <small>Thời gian phản hồi trung bình</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__panel">
+          <div class="card-spotlight">
+            <div class="spotlight__header">
+              <span class="tag">Nổi bật / Tuyển gấp</span>
+              <span class="salary">$1,200 - $1,600 mỗi tháng</span>
+            </div>
+            <div class="spotlight__title">Giám sát Nhà hàng / La Quinta Rooftop</div>
+            <div class="spotlight__meta">
+              <span>Thành phố Hồ Chí Minh</span>
+              <span>Toàn thời gian</span>
+              <span>Làm tại chỗ</span>
+            </div>
+            <div class="benefits">
+              <span>Suất ăn nhân viên</span>
+              <span>Phụ cấp đào tạo và lớp tiếng Anh</span>
+              <span>Nghỉ 2 ngày/tuần, chia tip</span>
+            </div>
+            <div class="chips">
+              <span class="chip chip--accent">Nightlife</span>
+              <span class="chip">Quản lý</span>
+              <span class="chip">Chăm sóc khách hàng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__search">
+        <div class="search-card">
+          <div class="search-tabs">
+            <button class="active">Việc làm</button>
+            <button>Nhà tuyển dụng</button>
+            <button>Hồ sơ</button>
+          </div>
+          <div class="search-form">
+            <input class="input" type="text" placeholder="Chức danh, địa điểm hoặc từ khóa">
+            <input class="input" type="text" placeholder="Thành phố hoặc khu vực">
+            <select class="input">
+              <option>Tất cả ngành</option>
+              <option>Khách sạn và resort</option>
+              <option>Nhà hàng</option>
+              <option>Bar và lounge</option>
+              <option>Bakery và cafe</option>
+              <option>Wellness và spa</option>
+            </select>
+            <button class="btn btn-primary btn-search">Tìm kiếm</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__header">
+        <h2>Tìm theo lĩnh vực</h2>
+        <p>Chọn lĩnh vực để xem nhanh vị trí và nhà tuyển dụng phù hợp.</p>
+      </div>
+      <div class="category-grid">
+        <div class="category">
+          <div class="category__icon"><img src="hotel.png" alt="Khách sạn"></div>
+          <strong>Khách sạn và resort</strong>
+          <p>Lễ tân, concierge, buồng phòng, F&B.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="restaurant.png" alt="Nhà hàng"></div>
+          <strong>Nhà hàng</strong>
+          <p>Bếp trưởng, phụ bếp, phục vụ, quản lý.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="18_food-baker-bakery-chef-1024-3899747884.png" alt="Cà phê và bakery"></div>
+          <strong>Cà phê và bakery</strong>
+          <p>Barista, pastry lead, quản lý bar.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="bar-icon-md-2011652111.png" alt="Bar và nightlife"></div>
+          <strong>Bar và nightlife</strong>
+          <p>Bartender, host, trưởng ca sàn.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="54383089-a9736a80-4667-11e9-8262-9164d0d508a1-777664319.png" alt="Sự kiện và địa điểm"></div>
+          <strong>Sự kiện và địa điểm</strong>
+          <p>Event lead, AV, trải nghiệm khách.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="spa.png" alt="Spa và wellness"></div>
+          <strong>Spa và wellness</strong>
+          <p>KTV, lễ tân, vận hành.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="827005-769118426.png" alt="Du lịch và tour"></div>
+          <strong>Du lịch và tour</strong>
+          <p>Hướng dẫn, điều hành, chăm khách.</p>
+        </div>
+        <div class="category">
+          <div class="category__icon"><img src="intern.png" alt="Thực tập và đào tạo"></div>
+          <strong>Thực tập và đào tạo</strong>
+          <p>Công việc entry-level, lộ trình nghề.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__header">
+        <h2>Việc mới</h2>
+        <p>Việc đã được rà soát với lương, phúc lợi rõ ràng và phản hồi nhanh từ nhà tuyển dụng.</p>
+      </div>
+      <div class="job-grid">
+        <div class="job-card">
+          <div class="job-title">Trưởng ca Barista / <span class="job-company">Mango Leaf Cafe</span></div>
+          <div class="job-meta">
+            <span>Đà Nẵng</span>
+            <span>Toàn thời gian</span>
+            <span>Ca sáng</span>
+          </div>
+          <div class="chips">
+            <span class="chip chip--accent">$550 - $750</span>
+            <span class="chip">Cà phê đặc sản</span>
+            <span class="chip">Trưởng nhóm</span>
+          </div>
+          <div class="job-footer">
+            <p>Set menu, nếm thử, nghỉ mỗi thứ Hai.</p>
+            <button class="btn btn-outline" style="padding: 9px 12px;">Ứng tuyển</button>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Chăm sóc khách / <span class="job-company">Azure Hotel</span></div>
+          <div class="job-meta">
+            <span>Hà Nội</span>
+            <span>Toàn thời gian</span>
+            <span>Làm tại chỗ</span>
+          </div>
+          <div class="chips">
+            <span class="chip chip--accent">$700 - $920</span>
+            <span class="chip">Giao tiếp tiếng Anh</span>
+            <span class="chip">Lộ trình thăng tiến</span>
+          </div>
+          <div class="job-footer">
+            <p>Khách sạn boutique hiện đại, tập trung trải nghiệm khách.</p>
+            <button class="btn btn-outline" style="padding: 9px 12px;">Ứng tuyển</button>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Bếp phó / <span class="job-company">Pasta Fresca Đà Lạt</span></div>
+          <div class="job-meta">
+            <span>Đà Lạt</span>
+            <span>Toàn thời gian</span>
+            <span>Bếp</span>
+          </div>
+          <div class="chips">
+            <span class="chip chip--accent">$900 - $1,200</span>
+            <span class="chip">Ẩm thực Ý</span>
+            <span class="chip">Service charge</span>
+          </div>
+          <div class="job-footer">
+            <p>Menu sáng tạo, đội ngũ hỗ trợ.</p>
+            <button class="btn btn-outline" style="padding: 9px 12px;">Ứng tuyển</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__header">
+        <h2>Vì sao đội ngũ hospitality chọn chúng tôi</h2>
+      </div>
+      <div class="trust">
+        <div class="trust-card">
+          <small>Dành cho ứng viên</small>
+          <h3>Đề nghị minh bạch, lương rõ ràng</h3>
+          <p>Mỗi tin đăng đều được kiểm tra về lương, lịch làm, phúc lợi để bạn yên tâm nhận việc.</p>
+        </div>
+        <div class="trust-card">
+          <small>Dành cho nhà tuyển dụng</small>
+          <h3>Tiếp cận nhân sự chất lượng nhanh</h3>
+          <p>Chúng tôi tìm nguồn, sàng lọc và kết nối bạn với ứng viên hiểu văn hóa hospitality.</p>
+        </div>
+        <div class="trust-card">
+          <small>Hỗ trợ con người</small>
+          <h3>Thuê người như concierge</h3>
+          <p>Điều phối viên lên lịch phỏng vấn, lấy phản hồi, giữ tiến độ tuyển dụng.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <small>Sẵn sàng bắt đầu?</small>
+        <h2 style="color:#17130f;">Đăng tin hoặc được ghép với công việc ngay hôm nay.</h2>
+        <p style="color:#5f5a55;">Chúng tôi sẽ soạn tin, quảng bá và kết nối bạn với nhân sự ưu tiên hospitality.</p>
+      </div>
+      <div class="hero__actions" style="justify-content:flex-end; margin:0;">
+        <button class="btn btn-outline" style="background:#f4ebe3; border-color:#eadfd5;">Trao đổi với đội ngũ</button>
+        <button class="btn btn-primary">Đăng tin</button>
+      </div>
+    </section>
+
+    <footer>
+      Dành cho cộng đồng hospitality - việc làm minh bạch, nhà tuyển dụng phản hồi, đội ngũ hỗ trợ con người.
+    </footer>
+  </div>
+</body>
+</html>
