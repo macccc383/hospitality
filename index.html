@@ -488,12 +488,12 @@
       if (!el) return;
 
                         const words = [
-        { lang: 'vi', text: 'ngành khách sạn' },  // Vietnamese
+        { lang: 'vi', text: 'khách sạn' },  // Vietnamese
         { lang: 'en', text: 'hospitality' },      // English
         { lang: 'es', text: 'hospitalidad' },     // Spanish
         { lang: 'fr', text: 'hospitalite' },      // French
         { lang: 'de', text: 'Gastgewerbe' },      // German
-        { lang: 'ja', text: 'omotenashi' },       // Japanese
+        { lang: 'ja', text: 'おもてなし' },       // Japanese
       ];
 
       const anim = 'fillHighlight 2.4s ease forwards';
@@ -504,6 +504,8 @@
         const { lang, text } = words[i % words.length];
         el.textContent = text;
         el.dataset.lang = lang;
+        // Make longer words (Spanish/German) a bit smaller for better fit
+        el.style.fontSize = (lang === 'es' || lang === 'de') ? '0.8em' : '1em';
         el.style.animation = 'none';
         el.style.backgroundSize = '0% 100%';
         void el.offsetWidth; // reflow to restart animation
